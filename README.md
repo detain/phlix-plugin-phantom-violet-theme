@@ -76,7 +76,7 @@ old `--color-*` aliases, so the theme mirrors five of the twenty-two aliases
 readers for each, `--color-text-muted` and `--color-text` the busiest
 (component-only method: exact-form `var(--NAME)` reads in `phlix-ui`'s `src`
 tree, `*.vue` / `*.ts`, excluding the `deadColorTokens.test.ts` pin literals
-and the dev-only `swatches.html` page; read counts re-measured 2026-12-04 at
+and the dev-only `swatches.html` page; read counts re-measured 2026-12-02 at
 `phlix-ui` origin/master `14eb7ca8`). The ship
 set is deliberately not the consumed set: seven further aliases have live SPA
 readers and stay midnight's — see the inherited-families section below.
@@ -130,7 +130,7 @@ the server ships every base it knows in the same response, so the list is
 self-sufficient for that, but deliberately never publishes a flattened view:
 one theme, one source of truth.
 
-The seven live-reader counts above re-measure 2026-12-04 at
+The seven live-reader counts above re-measure 2026-12-02 at
 `phlix-ui` origin/master `14eb7ca8`, the same pin as the stamped set;
 `midnight`'s twenty-two-alias declaration and the quoted wire hexes measure
 2026-11-06 at `phlix-server` origin/master `a63dc0db`.
