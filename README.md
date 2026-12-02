@@ -70,12 +70,15 @@ the last on the pressed `--accent-active`, a documented thin margin.
 
 Components that have not migrated to the modern token names still read the
 old `--color-*` aliases, so the theme mirrors five of the twenty-two aliases
-`midnight` declares: `--color-bg` (4 reads), `--color-surface` (11),
-`--color-text` (2), `--color-text-muted` (7), `--color-border` (13) — a
+`midnight` declares: `--color-bg` (4 reads), `--color-surface` (6),
+`--color-text` (9), `--color-text-muted` (15), `--color-border` (8) — a
 `var(--color-…)` census over the shipped `phlix-ui` components finds live
-readers for each, `--color-border` and `--color-surface` the busiest (read
-counts measured 2026-11-06 at `phlix-ui` origin/master `eb9e991c`). The ship
-set is deliberately not the consumed set: five further aliases have live SPA
+readers for each, `--color-text-muted` and `--color-text` the busiest
+(component-only method: exact-form `var(--NAME)` reads in `phlix-ui`'s `src`
+tree, `*.vue` / `*.ts`, excluding the `deadColorTokens.test.ts` pin literals
+and the dev-only `swatches.html` page; read counts re-measured 2026-12-04 at
+`phlix-ui` origin/master `14eb7ca8`). The ship
+set is deliberately not the consumed set: seven further aliases have live SPA
 readers and stay midnight's — see the inherited-families section below.
 Every one of the five mirrors its modern counterpart 1:1, keeping
 un-migrated surfaces inside the violet field:
@@ -99,19 +102,23 @@ so midnight's amber/brown hues sit inside the violet field. Measured against
 `--warning` 7.18:1 — all AA text, but the warning amber and the violet accent
 read as a similar-weight, different-hue pair (`L` 0.44 vs 0.34).
 
-Consumers of the unset aliases, by the same `var()` census: five of the
+Consumers of the unset aliases, by the same `var()` census: seven of the
 seventeen have live readers in the shipped SPA. `--color-text-secondary`
 (eight sites in `SyncPlayPage`, `ParentalControlsPage` and
 `UpdateAvailableBanner`) resolves to midnight's warm `#a99d8c` (5.81:1 on
 the worst violet ground) beside the theme's own cool `--text-muted`
-`#a8a0b8`; and the four non-`-bg` state aliases read at five more sites —
+`#a8a0b8`; `--color-primary` reads at three shipped-SPA photo-page sites
+(since the 2026-11-29 photo work) plus the dev-only preview page, and
+`--color-error-bg` at two in `ParentalControlsPage`; and the four non-`-bg`
+state aliases read at five more sites —
 `--color-error` twice in `ParentalControlsPage`, `--color-success`,
 `--color-warning` and `--color-info` once each in `SyncPlayPage` — so
 midnight's state hues are exposed in the SPA itself, not only on the wire;
 they carry the identical values measured AA above. Only the remaining
-twelve are truly unread in the SPA (`--color-primary/-hover/-active`,
-`--color-surface-hover/-elevated/-active`, `--color-text-subtle`,
-`--color-border-subtle` and the four `-bg` state pairs); their exposure is
+ten are unread in the SPA in any form (`--color-primary-hover`,
+`--color-primary-active`, `--color-surface-hover/-elevated/-active`,
+`--color-text-subtle`, `--color-border-subtle`, `--color-success-bg`,
+`--color-warning-bg` and `--color-info-bg`); their exposure is
 on the wire as `midnight`'s OWN entry —
 `GET /api/v1/themes` emits each theme's declared token map, not an
 `extends`-flattened one: the `phantom-violet` entry carries the 28 tokens
@@ -123,10 +130,10 @@ the server ships every base it knows in the same response, so the list is
 self-sufficient for that, but deliberately never publishes a flattened view:
 one theme, one source of truth.
 
-The five live-reader counts above re-measure 2026-11-06 at the same `phlix-ui`
-pin as the stamped set; `midnight`'s twenty-two-alias declaration and the
-quoted wire hexes measure 2026-11-06 at `phlix-server` origin/master
-`a63dc0db`.
+The seven live-reader counts above re-measure 2026-12-04 at
+`phlix-ui` origin/master `14eb7ca8`, the same pin as the stamped set;
+`midnight`'s twenty-two-alias declaration and the quoted wire hexes measure
+2026-11-06 at `phlix-server` origin/master `a63dc0db`.
 
 Harmonizing these hues — setting the states and aliases in the shipped map —
 is a token-value change deliberately left to the theme owner; this section
