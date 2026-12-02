@@ -115,7 +115,7 @@ final class PhantomVioletPlugin implements LifecycleInterface, ThemeSourceInterf
                     '--text' => '#e8e4f0',
                     '--text-muted' => '#a8a0b8',
                     '--text-subtle' => '#978aa3',
-                    '--text-faint' => '#7c6f87',
+                    '--text-faint' => '#8679a0',
                     '--text-on-accent' => '#0f0d14',
 
                     // Borders — subtle purple-tinted

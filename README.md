@@ -35,7 +35,7 @@ The Phantom Violet theme extends the built-in `midnight` base and contributes a 
 | `--text` | `#e8e4f0` | Primary text |
 | `--text-muted` | `#a8a0b8` | Secondary text |
 | `--text-subtle` | `#978aa3` | Tertiary text (AA ≥4.5:1 on every surface) |
-| `--text-faint` | `#7c6f87` | Disabled/hint text (≥3:1 on every surface) |
+| `--text-faint` | `#8679a0` | Placeholder/hint text (AA ≥4.5:1 on the traced grounds: bg, card surface, translucent input) |
 | `--text-on-accent` | `#0f0d14` | Dark ink on accent fill (AA ≥4.5:1 on all accent fills) |
 
 #### On-Acccent Ink Duality (Known Limitation)

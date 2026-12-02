@@ -30,8 +30,15 @@ final class TokenContrastTest extends TestCase
     /** WCAG 1.4.3 AA floor for normal-size text. */
     private const AA_TEXT_RATIO = 4.5;
 
-    /** WCAG 1.4.11 floor for non-text UI components and hint-tier inks. */
+    /** WCAG 1.4.11 floor for non-text UI components. */
     private const NON_TEXT_RATIO = 3.0;
+
+    /**
+     * Opacity with which the host's auth input field paints --surface over
+     * the page background (phlix-ui AuthField.vue); the translucent input
+     * ground the placeholder tier is actually composited on.
+     */
+    private const INPUT_SURFACE_ALPHA = 0.8;
 
     private PhantomVioletPlugin $plugin;
 
@@ -90,18 +97,42 @@ final class TokenContrastTest extends TestCase
         }
     }
 
+    /**
+     * `--text-faint` paints placeholders and quiet hints at normal body size
+     * (`--text-md` / `text-2xs`) — WCAG 1.4.3 TEXT, not a 1.4.11 non-text
+     * affordance, so it carries the AA floor. The shipped carriers (same host
+     * surface this theme feeds; measured 2026-11-06 at phlix-ui origin/master
+     * `eb9e991c`) are the SyncPlayModal ::placeholder, the CommandPalette
+     * placeholder and the LoginForm/SignupForm 'OR' divider captions;
+     * AuthField's own placeholder belongs to `--text-subtle`. Those grounds
+     * are the page bg, the card surface, and the surface-at-0.8-over-bg
+     * composite an auth input paints — so the floor is enforced on exactly
+     * those traced grounds. The raw --surface-2/--surface-3 elevations carry
+     * no faint text in shipped flows, and disabled-control reads are
+     * 1.4.3-exempt. [phlix-themes-002]
+     */
     #[Test]
-    public function testTextFaintClearsTheNonTextMinimumAsHintTierOnEveryGround(): void
+    public function testTextFaintMeetsAaAsPlaceholderInkOnTheAuthGrounds(): void
     {
         $ink = $this->token('--text-faint');
 
-        foreach ($this->grounds() as $name => $ground) {
+        $graded = [
+            '--bg' => $this->token('--bg'),
+            '--surface' => $this->token('--surface'),
+            'input composite' => $this->composite(
+                $this->token('--surface'),
+                self::INPUT_SURFACE_ALPHA,
+                $this->token('--bg')
+            ),
+        ];
+
+        foreach ($graded as $name => $ground) {
             $ratio = $this->contrastRatio($ink, $ground);
             $this->assertGreaterThanOrEqual(
-                self::NON_TEXT_RATIO,
+                self::AA_TEXT_RATIO,
                 $ratio,
                 sprintf(
-                    '--text-faint %s on %s (%s) is %.2f:1 — below the 3:1 placeholder/hint minimum',
+                    '--text-faint %s on %s (%s) is %.2f:1 — below the 4.5:1 AA floor',
                     $ink,
                     $name,
                     $ground,
@@ -320,6 +351,23 @@ final class TokenContrastTest extends TestCase
         }
 
         return 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
+    }
+
+    /**
+     * Alpha-composite an opaque #rrggbb layer over an opaque #rrggbb ground
+     * (8-bit source-over, matching compositeOver()'s arithmetic).
+     */
+    private function composite(string $top, float $alpha, string $bottom): string
+    {
+        $topRgb = $this->parseHex($top);
+        $bottomRgb = $this->parseHex($bottom);
+
+        return sprintf(
+            '#%02x%02x%02x',
+            (int) round($alpha * $topRgb[0] + (1 - $alpha) * $bottomRgb[0]),
+            (int) round($alpha * $topRgb[1] + (1 - $alpha) * $bottomRgb[1]),
+            (int) round($alpha * $topRgb[2] + (1 - $alpha) * $bottomRgb[2])
+        );
     }
 
     private function contrastRatio(string $hexA, string $hexB): float
