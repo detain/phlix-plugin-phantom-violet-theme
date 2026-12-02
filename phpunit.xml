@@ -9,7 +9,8 @@
          beStrictAboutOutputDuringTests="true"
          colors="true"
          failOnRisky="true"
-         failOnWarning="true">
+         failOnWarning="true"
+         displayDetailsOnPhpunitNotices="true">
     <testsuites>
         <testsuite name="Unit">
             <directory>tests</directory>

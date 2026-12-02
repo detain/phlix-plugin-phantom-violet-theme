@@ -87,7 +87,7 @@ final class PhantomVioletPluginTest extends TestCase
     #[Test]
     public function testOnEnableDoesNotThrow(): void
     {
-        $container = $this->createMock(\Psr\Container\ContainerInterface::class);
+        $container = $this->createStub(\Psr\Container\ContainerInterface::class);
 
         $this->expectNotToPerformAssertions();
         $this->plugin->onEnable($container);
