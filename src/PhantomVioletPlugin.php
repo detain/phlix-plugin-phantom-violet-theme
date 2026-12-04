@@ -118,7 +118,19 @@ final class PhantomVioletPlugin implements LifecycleInterface, ThemeSourceInterf
                     '--text-faint' => '#8679a0',
                     '--text-on-accent' => '#0f0d14',
 
-                    // Borders — subtle purple-tinted
+                    // Borders — purple-tinted hairlines; boundary law carried by the
+                    // contrast twin tests/TokenContrastTest.php [S-themes-22].
+                    // Measured on the seven graded grounds, --border sits
+                    // 1.04..1.35:1 and --border-strong 1.34..1.74:1 — below WCAG 1.4.11's
+                    // 3:1 non-text floor on every ground. phlix-ui paints the
+                    // tiers as elevation seams (var(--border) rules,
+                    // var(--border-strong) card and menu outlines) while its
+                    // src/tokens/contrast.test.ts designates --border* as
+                    // decoration; this palette keeps the hairline posture, the
+                    // ramp stays strict (subtle < border < strong), and every
+                    // sub-floor pair is stated as BOUNDARY_DEBT in the twin —
+                    // an owner-gated 3:1 lift of --border-strong reddens that
+                    // debt law into positive law the moment it lands.
                     '--border' => '#2a2438',
                     '--border-subtle' => '#1c1825',
                     '--border-strong' => '#3d3550',
