@@ -10,6 +10,13 @@ phlix-themes-014); git `b484cde` was its sole record and is transcribed below.
 
 ## [Unreleased]
 
+### S-themes-09 — test.yml checkout refs pinned to full SHAs (2026-12-10)
+
+The two `actions/checkout` refs in .github/workflows/test.yml floated on the
+mutable `@v6` tag; both now carry the estate canonical v6.1.0 full-SHA pin
+`d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0` — a major-preserving pin,
+zero behavior change; workflow-only diff.
+
 ### S-themes-02 — phlix-plugin-phantom-violet-theme (bank for closeout CHANGELOG fold)
 
 #### Fixed
